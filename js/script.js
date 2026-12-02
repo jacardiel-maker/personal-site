@@ -1349,29 +1349,141 @@
     if (img.complete) { if (img.naturalWidth) found(); else missing(); }
   });
 
-  /* ---------- 10. Best Works filter ---------- */
-  var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter"));
-  var works = Array.prototype.slice.call(document.querySelectorAll(".work"));
-  var filterStatus = document.getElementById("filter-status");
+  /* ---------- 10. Member Best Works ---------- */
+  var memberWorks = [
+    { no:"01", name:"Gerald Alcantara", works:[
+      { title:"Pre-Capping and Pinning Pictorial", tool:"Photography", date:"December 1, 2026", image:"images/member-01-work-01.jpg", description:"Capturing memorable moments before one of the most meaningful milestones in my nursing journey." },
+      { title:"Last Rotation of Duty – First Semester", tool:"Photography", date:"December 1, 2026", image:"images/member-01-work-02.jpg", description:"A quick photo captured after completing my final duty shift of the semester, just before heading home." },
+      { title:"Nature Trips", tool:"Photography", date:"December 1, 2026", image:"images/member-01-work-03.jpg", description:"My way of escaping the overwhelming side of the online world, disconnecting from digital noise, and finding peace and happiness in the beauty of nature." },
+      { title:"Online Running Community", tool:"Social media", date:"December 1, 2026", image:"images/member-01-work-04.jpg", description:"Sharing running achievements, motivating one another, and celebrating each other's progress with an inspiring and healthy online community." },
+      { title:"Daily Peak Training Sessions with Running Friends", tool:"Photography", date:"December 1, 2026", image:"images/member-01-work-05.jpg", description:"Capturing our daily running sessions, pushing our limits together, and building stronger friendships through fitness and shared goals." },
+      { title:"Mobile Online Gaming with My Girlfriend", tool:"Mobile game", date:"December 1, 2026", image:"images/member-01-work-06.jpg", description:"Enjoying exciting games together, taking on new challenges, and meeting new online friends along the way." },
+      { title:"Ginataang Bilo-Bilo – One of My Favorites", tool:"Photography", date:"December 1, 2026", image:"images/member-01-work-07.jpg", description:"One of my favorite Filipino delicacies, made extra special and delicious when lovingly cooked by my lola." }
+    ]},
+    { no:"02", name:"Angelika E. Bernal", works:[
+      { title:"Little Me", tool:"Photography", date:"December 1, 2026", image:"images/member-02-work-01.jpg", description:"This was me when I was little, never imagining how far life would take me. Looking back, I know that little girl would be proud of everything I have learned, experienced, and achieved. The dreams she once had are slowly becoming a reality, and I am finally getting to experience the life she once wished for. This is a reminder of how far I have come and how much more there is to look forward to." },
+      { title:"My Parents – My Support System", tool:"Photography", date:"December 1, 2026", image:"images/member-02-work-02.jpg", description:"Behind every step I take are my parents, who have always supported, encouraged, and guided me in every way they can. They have never let me feel that I lack love and support, even during challenging times. I will always be grateful for their sacrifices and everything they have done for me. One of my greatest motivations is to work hard, finish my studies, and give back to them." },
+      { title:"Canadian Family and Friends – A Home Away from Home", tool:"Photography", date:"December 1, 2026", image:"images/member-02-work-03.jpg", description:"These are some of the people I will forever cherish. Three years ago, I found myself in a different country and city, never imagining that it would become another place I could call home. Through them, I experienced a sense of belonging even while being miles away from my own family. They stood by me through the ups and downs and made those three years meaningful through countless memories, laughter, and love." },
+      { title:"Travels", tool:"Photography", date:"December 1, 2026", image:"images/member-02-work-04.jpg", description:"These photos capture some of the memories I made during my three years away from home. Every destination brought new experiences, lessons, and discoveries about myself. I am grateful for the friends who accompanied me and stood by me through long drives, outdoor activities, good food, cafés, and shared adventures." },
+      { title:"My RLE Group", tool:"Photography", date:"December 1, 2026", image:"images/member-02-work-05.jpg", description:"I never expected to become this close to these people, but they found their way into my life and became more than just my RLE groupmates. I appreciate how we support one another, work together, and celebrate each other's progress. I hope we continue to grow together and remain a group that never leaves anyone behind." },
+      { title:"My First Clinical Duty", tool:"Photography", date:"December 1, 2026", image:"images/member-02-work-06.jpg", description:"This was my very first clinical duty at BLIC, an experience that introduced me to a different side of nursing. It allowed me to encounter situations I had never experienced before, perform procedures, and apply what I had learned in the classroom. It reminded me that every duty, patient encounter, and challenge is a chance to become a more knowledgeable, capable, and compassionate future nurse." },
+      { title:"College Friends", tool:"Photography", date:"December 1, 2026", image:"images/member-02-work-07.jpg", description:"I am genuinely grateful to have met these people, not simply because they are my classmates, but because of the friendship and support they bring into my college life. They make challenging days lighter, help one another keep up with activities, and make busy moments more memorable." },
+      { title:"Hobbies", tool:"Photography", date:"December 1, 2026", image:"images/member-02-work-08.jpg", description:"These are some of the little adventures and side quests I enjoy whenever I have free time. From paddleboarding and hiking to traveling and trying different activities, these experiences help me take a break whenever life feels overwhelming. I find happiness in good food, spending time with friends, and attending church together." },
+      { title:"Dancing", tool:"Photography", date:"December 1, 2026", image:"images/member-02-work-09.jpg", description:"Here's a little glimpse of me doing something I enjoy. Dancing allows me to express myself, have fun, and step away from my usual routines. It is one of those moments when I can simply enjoy the present and embrace the things that make me happy." },
+      { title:"My Constant", tool:"Photography", date:"December 1, 2026", image:"images/member-02-work-10.jpg", description:"Forever grateful for this person who has been part of my life for six years. What started as a friendship has grown into something more meaningful. He never fails to remind me to take care of myself and find ways to make even my heaviest days feel lighter. I appreciate his presence, patience, love, and the little things that mean so much to me." }
+    ]},
+    { no:"03", name:"Roshiene A. Brandes", works:[
+      { title:"Add first best work", tool:"Add software", date:"Add date", image:"images/member-03-work-01.jpg", description:"Add the description and reflection for this picture." },
+      { title:"Add second best work", tool:"Add software", date:"Add date", image:"images/member-03-work-02.jpg", description:"Add the description and reflection for this picture." }
+    ]},
+    { no:"04", name:"Jellian P. De Leon", works:[
+      { title:"Add first best work", tool:"Add software", date:"Add date", image:"images/member-04-work-01.jpg", description:"Add the description and reflection for this picture." },
+      { title:"Add second best work", tool:"Add software", date:"Add date", image:"images/member-04-work-02.jpg", description:"Add the description and reflection for this picture." }
+    ]},
+    { no:"05", name:"Cameron R. Francisco", works:[
+      { title:"Add first best work", tool:"Add software", date:"Add date", image:"images/member-05-work-01.jpg", description:"Add the description and reflection for this picture." },
+      { title:"Add second best work", tool:"Add software", date:"Add date", image:"images/member-05-work-02.jpg", description:"Add the description and reflection for this picture." }
+    ]},
+    { no:"06", name:"Felicity L. Ibarrientos", works:[
+      { title:"The Little Me", tool:"Photography", date:"December 1, 2026", image:"images/member-06-work-01.jpg", description:"This was me when I was still a little kid, probably unaware of all the things life had waiting for me. Now that I'm in college, pursuing a degree in nursing, it is nice to look back and see how far that little girl has come and how much more she still has to become." },
+      { title:"My Family", tool:"Photography", date:"December 1, 2026", image:"images/member-06-work-02.jpg", description:"My family will always be one of the biggest parts of my life and one of the reasons I keep pushing forward. Although this picture may not have everyone in it, it still represents the love, strength, and bond that I will always carry with me." },
+      { title:"My Mom", tool:"Photography", date:"December 1, 2026", image:"images/member-06-work-03.jpg", description:"A picture I will always hold close to my heart, a reminder of someone whose love will forever be a part of me. Even though I can no longer be with my mom physically, I hope she is watching over me as I continue growing and becoming the person she would be proud of." },
+      { title:"My OG Friends", tool:"Photography", date:"December 1, 2026", image:"images/member-06-work-04.jpg", description:"These are some of the people who have been part of my story through different seasons of life. I am grateful for the memories, laughter, and friendship we have shared, and I hope we never lose the connection that brought us together." },
+      { title:"My Babies", tool:"Photography", date:"December 1, 2026", image:"images/member-06-work-05.jpg", description:"My little companions bring so much happiness into my life in their own simple ways. They make even the most ordinary days feel brighter, and I am grateful for the joy and comfort they bring me." },
+      { title:"My First Nursing Duty", tool:"Photography", date:"December 1, 2026", image:"images/member-06-work-06.jpg", description:"This photo marks one of the biggest transitions in my college life: my first hospital duty rotation in the Delivery Room area. It was the moment when nursing started to feel more real as I began experiencing clinical responsibilities, encountering patients, and applying what I learned in the classroom." },
+      { title:"My RLE Group", tool:"Photography", date:"December 1, 2026", image:"images/member-06-work-07.jpg", description:"Grateful to have these people beside me throughout our nursing journey, making even the most exhausting days lighter. I am glad that I get to learn, experience, struggle, and share fun moments with people who make this journey more bearable." },
+      { title:"My BFF Since Day 1", tool:"Photography", date:"December 1, 2026", image:"images/member-06-work-08.jpg", description:"A friendship that started way back in elementary school and has remained a special part of my life through the years. It is comforting to have someone who has witnessed different versions of me and still shares a place in my story." },
+      { title:"My College Circle", tool:"Photography", date:"December 1, 2026", image:"images/member-06-work-09.jpg", description:"One of the things I am most grateful for in college is finding people around whom I can simply be myself. I appreciate having a circle that is genuine, straightforward, and comfortable to be around, where I feel accepted exactly as I am." },
+      { title:"🤍", tool:"Photography", date:"December 1, 2026", image:"images/member-06-work-10.jpg", description:"mahal, i love u & i miss u." }
+    ]},
+    { no:"07", name:"Kristine Diane B. Mirasol", works:[
+      { title:"Add first best work", tool:"Add software", date:"Add date", image:"images/member-07-work-01.jpg", description:"Add the description and reflection for this picture." },
+      { title:"Add second best work", tool:"Add software", date:"Add date", image:"images/member-07-work-02.jpg", description:"Add the description and reflection for this picture." }
+    ]},
+    { no:"08", name:"Camille C. Sanchez", works:[
+      { title:"Add first best work", tool:"Add software", date:"Add date", image:"images/member-08-work-01.jpg", description:"Add the description and reflection for this picture." },
+      { title:"Add second best work", tool:"Add software", date:"Add date", image:"images/member-08-work-02.jpg", description:"Add the description and reflection for this picture." }
+    ]},
+    { no:"09", name:"Zyrus Jan M. Tabarangao", works:[
+      { title:"Add first best work", tool:"Add software", date:"Add date", image:"images/member-09-work-01.jpg", description:"Add the description and reflection for this picture." },
+      { title:"Add second best work", tool:"Add software", date:"Add date", image:"images/member-09-work-02.jpg", description:"Add the description and reflection for this picture." }
+    ]},
+    { no:"10", name:"Jhudiel Jayreen L. Triviño", works:[
+      { title:"Add first best work", tool:"Add software", date:"Add date", image:"images/member-10-work-01.jpg", description:"Add the description and reflection for this picture." },
+      { title:"Add second best work", tool:"Add software", date:"Add date", image:"images/member-10-work-02.jpg", description:"Add the description and reflection for this picture." }
+    ]}
+  ];
 
+  var memberWorksContainer = document.getElementById("member-works-container");
+  var filterStatus = document.getElementById("filter-status");
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll("#member-work-filter .filter"));
+
+  memberWorks.forEach(function (member) {
+    var section = document.createElement("section");
+    section.className = "member-work-section";
+    section.setAttribute("data-member", member.no);
+    section.innerHTML = "<header class='member-work-head'><p class='eyebrow'>Member " + member.no + "</p><h3>" + member.name + "</h3></header>";
+    var grid = document.createElement("ul");
+    grid.className = "work-grid";
+    member.works.forEach(function (work, workIndex) {
+      var card = document.createElement("li");
+      card.className = "work";
+      card.style.setProperty("--member-card-index", workIndex);
+      card.setAttribute("data-tools", work.tool);
+      card.innerHTML =
+        "<div class='work-cover ph ph-meadow member-work-cover' role='img' aria-label='" + work.title + " placeholder'>" +
+          "<img src='" + work.image + "' alt='" + work.title + "'><span>" + work.tool + "</span>" +
+        "</div><div class='work-body'>" +
+          "<p class='work-date'>" + work.date + "</p><h3 class='work-title'>" + work.title + "</h3>" +
+          "<p class='work-by'>by " + member.name + "</p><button class='open-work' type='button'>Read the description</button>" +
+        "</div><template class='work-detail'><dl class='facts'>" +
+          "<div><dt>Software</dt><dd>" + work.tool + "</dd></div>" +
+          "<div><dt>Created</dt><dd>" + work.date + "</dd></div>" +
+          "<div><dt>Made by</dt><dd>" + member.name + "</dd></div></dl>" +
+          "<h3>Description</h3><p>" + work.description + "</p></template>";
+      var img = card.querySelector(".member-work-cover img");
+      img.addEventListener("error", function () { card.querySelector(".member-work-cover").classList.add("is-missing"); });
+      grid.appendChild(card);
+    });
+    section.appendChild(grid);
+    memberWorksContainer.appendChild(section);
+  });
+
+  var memberSections = Array.prototype.slice.call(memberWorksContainer.querySelectorAll(".member-work-section"));
   filterBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var cat = btn.getAttribute("data-filter");
+      var member = btn.getAttribute("data-member");
       var shown = 0;
       filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
-      works.forEach(function (card) {
-        var on = cat === "all" || card.getAttribute("data-cat") === cat;
-        card.hidden = !on;
+      memberSections.forEach(function (section) {
+        var on = member === "all" || section.getAttribute("data-member") === member;
         if (on) {
-          card.style.setProperty("--i", Math.min(shown, 5));
-          if (observer) replay(card, "in"); // deal the matching cards back onto the table
-          shown++;
+          section.classList.remove("is-leaving");
+          section.hidden = false;
+          section.classList.remove("is-entering");
+          void section.offsetWidth;
+          section.classList.add("is-entering");
+          var cards = section.querySelectorAll(".work");
+          cards.forEach(function (card, index) {
+            card.style.setProperty("--member-card-index", index);
+          });
+          shown += cards.length;
+        } else if (!section.hidden) {
+          section.classList.remove("is-entering");
+          section.classList.add("is-leaving");
+          var leavingSection = section;
+          setTimeout(function () {
+            if (leavingSection.classList.contains("is-leaving")) {
+              leavingSection.hidden = true;
+              leavingSection.classList.remove("is-leaving");
+            }
+          }, reduceMotion.matches ? 0 : 180);
         }
       });
       if (filterStatus) {
-        filterStatus.textContent = cat === "all"
-          ? "Showing all " + shown + " works"
-          : "Showing " + shown + " of " + works.length + " works · " + btn.textContent;
+        filterStatus.textContent = member === "all"
+          ? "Showing all " + shown + " member works"
+          : "Showing " + shown + " works · " + btn.textContent;
       }
       updateProgress();
     });
