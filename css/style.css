@@ -1,5 +1,5 @@
 /* =============================================================
-   THE PAPER MEADOW - e-Portfolio stylesheet
+   WHISPERS OF HEALERS' JOURNAL - e-Portfolio stylesheet
    Layout concept: you are inside an animated film. A hand-painted
    world (drawn live in js/script.js) fills the screen behind every
    page, each page a different time of day. Titles are anime title
@@ -462,8 +462,9 @@ body::before {
 .brand { display: flex; align-items: center; gap: .6rem; margin-right: auto; color: var(--fg); text-decoration: none; min-width: 0; }
 .brand-mark { width: 36px; height: 36px; flex: none; }
 .bm-bg { fill: var(--note-yellow); stroke: var(--ink-line); stroke-width: 1.5; }
-.bm-leaf { fill: var(--accent-ink); }
-.bm-vein { fill: none; stroke: var(--note-yellow); stroke-width: 1.6; stroke-linecap: round; }
+.bm-book { fill: var(--accent-ink); }
+.bm-pages { fill: none; stroke: var(--note-yellow); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.bm-cross { fill: none; stroke: var(--poppy); stroke-width: 2; stroke-linecap: round; }
 .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; white-space: nowrap; }
 
 .site-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .2rem; }
@@ -1446,6 +1447,7 @@ body::before {
   }
 }
 @media (max-width: 700px) {
+  .brand-name { max-width: 20ch; white-space: normal; font-size: .95rem; line-height: 1.08; }
   .film-hero {
     --film-mobile-art-height: clamp(13rem, 70vw, 18rem);
     min-height: 0;
@@ -1465,6 +1467,9 @@ body::before {
   .film-score { justify-self: start; }
   .film-meta { gap: .15rem .9rem; }
   .film-meta span + span::before { content: none; }
+}
+@media (max-width: 400px) {
+  .brand-name { max-width: 20ch; font-size: .86rem; }
 }
 
 /* =============================================================
@@ -1605,9 +1610,6 @@ body::before {
   11% { opacity: 0; translate: -280px 96px; }
   100% { opacity: 0; translate: -280px 96px; }
 }
-
-.bm-leaf, .bm-vein { transform-box: view-box; transform-origin: 10px 30px; animation: leaf-sway 4s ease-in-out infinite alternate; }
-@keyframes leaf-sway { from { rotate: -6deg; } to { rotate: 5deg; } }
 
 /* --- Tabs, stamps, nav --- */
 .tab[aria-selected="true"] { animation: pop .35s ease; }

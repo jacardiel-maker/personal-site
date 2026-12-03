@@ -1,5 +1,5 @@
 /* =============================================================
-   THE PAPER MEADOW - e-Portfolio scripts
+   WHISPERS OF HEALERS' JOURNAL - e-Portfolio scripts
    1. The painted anime world behind every page (one scene per page)
    1b. Film-still backgrounds with citations (one per page, optional)
    2. Drifting leaves (day) and fireflies (night) over the painting
@@ -17,7 +17,7 @@
 (function () {
   "use strict";
 
-  var SITE = "The Paper Meadow";
+  var SITE = "Whispers of Healers' Journal";
   var root = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var darkScheme = window.matchMedia("(prefers-color-scheme: dark)");
@@ -1257,7 +1257,7 @@
       var next = effectiveTheme() === "dark" ? "light" : "dark";
       if (!reduceMotion.matches) replay(themeBtn, "spin");
       root.setAttribute("data-theme", next);
-      try { window.localStorage.setItem("pm-theme", next); } catch (e) { /* storage blocked: still works for this visit */ }
+      try { window.localStorage.setItem("whj-theme", next); } catch (e) { /* storage blocked: still works for this visit */ }
     });
     themeBtn.setAttribute("aria-label", effectiveTheme() === "dark" ? "Switch to day mode" : "Switch to night mode");
   }

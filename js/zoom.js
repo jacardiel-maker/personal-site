@@ -1,5 +1,5 @@
 /* =============================================================
-   THE PAPER MEADOW - photo zoom
+   WHISPERS OF HEALERS' JOURNAL - photo zoom
    Click a member photo (or the group photo) to enlarge it.
    Close with: click anywhere, the X button, or Esc.
    Self-contained: it adds its own CSS and pop-up, so nothing else
