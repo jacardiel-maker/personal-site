@@ -1138,9 +1138,10 @@
     }
   });
 
-  function countUp() {
+  function countUp(onlyKey) {
     if (reduceMotion.matches) return;
     each(document.querySelectorAll(".field-stats [data-count]"), function (el) {
+      if (onlyKey && el.getAttribute("data-count") !== onlyKey) return;
       var target = parseInt(el.getAttribute("data-target") || el.textContent, 10);
       if (isNaN(target)) return;
       var t0 = null;
@@ -1500,6 +1501,13 @@
     section.appendChild(grid);
     memberWorksContainer.appendChild(section);
   });
+
+  var worksCount = memberWorksContainer.querySelectorAll(".work").length;
+  each(document.querySelectorAll('[data-count="works"]'), function (el) {
+    el.setAttribute("data-target", worksCount);
+    el.textContent = String(worksCount);
+  });
+  if (current === "home") countUp("works");
 
   var memberSections = Array.prototype.slice.call(memberWorksContainer.querySelectorAll(".member-work-section"));
   filterBtns.forEach(function (btn) {
